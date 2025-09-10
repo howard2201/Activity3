@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us - MyWebsite</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0d6efd;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #0d6efd;
+    }
+
+    /* Header Section */
+    .header {
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("pictures/cnt.jpg") no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+      margin-top: 60px;
+    }
+    .header h1 {
+      font-size: 48px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    /* Contact Section */
+    .contact {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .contact h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #0d6efd;
+    }
+    .contact p {
+      font-size: 18px;
+      margin-bottom: 40px;
+    }
+
+    .contact-info {
+      margin-bottom: 50px;
+    }
+    .contact-info p {
+      font-size: 16px;
+      margin: 8px 0;
+    }
+
+    /* Contact Form */
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 600px;
+      margin: auto;
+      text-align: left;
+    }
+    form label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    form button {
+      background: #0d6efd;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    form button:hover {
+      background: #0b5ed7;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+    footer a {
+      color: #0d6efd;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Seiko</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" style="color:#0d6efd;">Contact</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <section class="header">
+    <h1></h1>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact">
+    <h2>Buy now!</h2>
+    <p>Use the details below or send us a message directly.</p>
+
+    <div class="contact-info">
+      <p>📍 123 Lipa City Batangas</p>
+      <p>📧 support@anime.com</p>
+      <p>📞 +63 912 345 6789</p>
+    </div>
+
+    <!-- Contact Form -->
+    <form onsubmit="sendMessage(event)">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" required>
+
+      <label for="message">Your Message</label>
+      <textarea id="message" rows="5" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Anime | One Piece 🍖</p>
+  </footer>
+
+  <script>
+    // Redirect if not logged in
+    if (!localStorage.getItem("loggedInUser")) {
+      window.location.href = "login.html";
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // Fake form submission
+    function sendMessage(event) {
+      event.preventDefault();
+      alert("✅ Message sent successfully!");
+      document.querySelector("form").reset();
+    }
+  </script>
+</body>
+</html>
+

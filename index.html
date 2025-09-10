@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home - MyWebsite</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0d6efd;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #0d6efd;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: url("pictures/luffy5.jpg") no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .hero button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 25px;
+      background: #0d6efd;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .hero button:hover {
+      background: #084298;
+    }
+
+    /* About Section */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 40px;
+      gap: 40px;
+    }
+    .about img {
+      flex: 1;
+      max-width: 500px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+      color: #0d6efd;
+    }
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Call to Action */
+    .cta {
+      background: #0d6efd;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .cta h2 {
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+    .cta button {
+      padding: 14px 30px;
+      border: none;
+      border-radius: 25px;
+      background: white;
+      color: #0d6efd;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .cta button:hover {
+      background: #f8f9fa;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+    footer a {
+      color: #0d6efd;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Seiko</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Welcome, Seikos!</h1>
+    <p>Gear 5 Luffy Seiko Watch — wear the legend, live the adventure.</p>
+    <button onclick="window.location.href='about.html'">Explore More</button>
+  </section>
+
+  <!-- About Section -->
+  <section style="display: flex; align-items: center; justify-content: center; gap: 40px; padding: 50px; background: #f8f9fa;">
+  <img src="pictures/watches.png" alt="Gear 5 Luffy Seiko Watch" 
+       style="width: 400px; max-width: 100%; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+  
+  <div style="max-width: 600px;">
+    <h2 style="font-size: 28px; color: #0d6efd; margin-bottom: 20px;">
+       Gear 5 Luffy Seiko Watch – Limited Edition 
+    </h2>
+    <p style="font-size: 18px; line-height: 1.6; color: #444; margin-bottom: 20px;">
+      Step into the world of <strong>One Piece</strong> with the 
+      <strong>Gear 5 Luffy Seiko Watch</strong>, a masterpiece that blends 
+      <em>Japanese craftsmanship</em> with the spirit of adventure. Inspired by 
+      Monkey D. Luffy’s <strong>Gear 5 transformation</strong>, this exclusive Seiko 
+      timepiece captures his boundless energy, determination, and iconic style.
+    </p>
+    </button>
+  </div>
+</section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Anime | One Piece 🍖</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Default Admin User
+    if (!localStorage.getItem("admin")) {
+      localStorage.setItem("admin", "admin123");
+    }
+
+    // Check login
+    if (!localStorage.getItem("loggedInUser")) {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("welcomeMsg").innerText = localStorage.getItem("loggedInUser");
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
+
+
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - MyWebsite</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      height: 100vh;
+      display: flex;
+      background: #f9f9f9;
+    }
+
+    /* Split Layout */
+    .left, .right {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Left - Register Form */
+    .left {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .container h2 {
+      margin-bottom: 20px;
+      color: #333;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .container input {
+      width: 100%;
+      padding: 12px 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    .container input:focus {
+      box-shadow: 0 0 8px rgba(252, 182, 159, 0.6);
+      transform: scale(1.02);
+    }
+    .container button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .container button:hover {
+      background: linear-gradient(135deg, #ff5e62, #ff9966);
+      transform: scale(1.03);
+    }
+    .container p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+    .container a {
+      color: #ff5e62;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .container a:hover {
+      text-decoration: underline;
+    }
+
+    /* Right - Image */
+    .right {
+      background: url("pictures/luffy3.jpg") no-repeat center/cover;
+    }
+
+    /* Responsive */
+    @media(max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .right {
+        display: none;
+      }
+      .left {
+        flex: none;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Left Side (Register Form) -->
+  <div class="left">
+    <div class="container">
+      <h2>Register</h2>
+      <input type="text" id="username" placeholder="Choose Username" required>
+      <input type="password" id="password" placeholder="Choose Password" required>
+      <button onclick="register()">Register</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <!-- Right Side (Image) -->
+  <div class="right"></div>
+
+  <script>
+    function register() {
+      let username = document.getElementById("username").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (localStorage.getItem(username)) {
+        alert("⚠️ Username already exists!");
+      } else if (username === "" || password === "") {
+        alert("⚠️ Please fill in all fields.");
+      } else {
+        localStorage.setItem(username, password);
+        alert("✅ Registration successful! You can now login.");
+        window.location.href = "login.html";
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+
+

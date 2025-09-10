@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About - MyWebsite</title>
+  <style>
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+    nav .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #0d6efd;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #0d6efd;
+    }
+
+    /* Page Header */
+    .header {
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: url("pictures/watches2.jpg") no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+      margin-top: 60px;
+    }
+    .header h1 {
+      font-size: 48px;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    /* About Content */
+    .about {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .about h2 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      color: #0d6efd;
+    }
+    .about p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    /* Team Section */
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+    .member {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      width: 250px;
+    }
+    .member img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .member h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .member p {
+      font-size: 14px;
+      color: #666;
+    }
+
+    /* Footer */
+    footer {
+      background: #222;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+    footer a {
+      color: #0d6efd;
+      margin: 0 10px;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Seiko</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" style="color:#0d6efd;">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <section class="header">
+  </section>
+
+  <button class="buy-btn" onclick="window.location.href='contact.html'">Buy This!</button>
+  <!-- About Content -->
+<section class="about">
+  <p>
+    Crafted with Seiko’s renowned Japanese precision, this watch combines durability with striking design details that fans will instantly recognize. From the bold accents to the adventurous flair, every element reflects Luffy’s unstoppable determination and fearless journey across the seas.
+  </p>
+  <p>
+    Whether you’re a collector, a One Piece fan, or someone who values unique craftsmanship, this watch is made to stand out. The Gear 5 Luffy Seiko Watch isn’t just an accessory — it’s a statement of courage, freedom, and passion that you can wear every day.
+  </p>
+
+ 
+
+  <div class="team">
+    <div class="member">
+      <img src="pictures/Kintaro.jpg" alt="Team Member">
+      <h3>Kintarō Hattori</h3>
+      <p>Japanese Clockmaker</p>
+    </div>
+    <div class="member">
+      <img src="pictures/luffpfp.jpg" alt="Team Member">
+      <h3>Monkey D. Luffy</h3>
+      <p>Fictional Character</p>
+    </div>
+    <div class="member">
+      <img src="pictures/oda.jpg" alt="Team Member">
+      <h3>Eiichiro Oda</h3>
+      <p>Japanese Manga Artist</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Anime | One Piece 🍖</p>
+  </footer>
+
+  <script>
+    // Redirect if not logged in
+    if (!localStorage.getItem("loggedInUser")) {
+      window.location.href = "login.html";
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
